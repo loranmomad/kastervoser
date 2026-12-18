@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="📡 Syriatel DNS Pro"
+        android:textColor="white"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/statusBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🟢 نشط"
+        android:textColor="#1a1a2e"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:background="@android:color/holo_green_light"
+        android:padding="8dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/speedCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        app:cardBackgroundColor="#16213e"
+        app:cardCornerRadius="15dp"
+        app:layout_constraintTop_toBottomOf="@id/statusBadge">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ السرعة الحية"
+                android:textColor="#aaaaaa"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⬇️ تنزيل"
+                    android:textColor="#cccccc"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/downSpeedLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 KB/s"
+                    android:textColor="#00ff88"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="⬆️ رفع"
+                    android:textColor="#cccccc"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/upSpeedLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 KB/s"
+                    android:textColor="#00bfff"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/usageCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        app:cardBackgroundColor="#16213e"
+        app:cardCornerRadius="15dp"
+        app:layout_constraintTop_toBottomOf="@id/speedCard">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="15dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📊 إجمالي الاستهلاك"
+                android:textColor="#aaaaaa"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/totalUsageLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 MB"
+                android:textColor="#ffd700"
+                android:textSize="42sp"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="منذ بدء الجلسة"
+                android:textColor="#888888"
+                android:textSize="12sp"
+                android:layout_gravity="center" />
+
+            <TextView
+                android:id="@+id/timerLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⏱️ 0:00"
+                android:textColor="#666666"
+                android:textSize="16sp"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <Button
+        android:id="@+id/dnsBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔧 تغيير DNS لسرياتيل"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#cc0088"
+        android:layout_marginTop="20dp"
+        app:layout_constraintTop_toBottomOf="@id/usageCard" />
+
+    <Button
+        android:id="@+id/restoreBtn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="↩️ استعادة DNS الأصلي"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:backgroundTint="#88cc00"
+        android:enabled="false"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/dnsBtn" />
+
+    <TextView
+        android:id="@+id/statusLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="✅ جاهز للاستخدام"
+        android:textColor="#aaaaaa"
+        android:textSize="14sp"
+        android:layout_marginTop="15dp"
+        app:layout_constraintTop_toBottomOf="@id/restoreBtn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
